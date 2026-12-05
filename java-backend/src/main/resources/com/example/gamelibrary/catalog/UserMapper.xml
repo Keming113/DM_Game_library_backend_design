@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.gamelibrary.catalog.UserMapper">
+    <select id="findAll"
+            resultType="com.example.gamelibrary.catalog.UserMapper$UserRow">
+        SELECT user_id AS userId, username
+        FROM users
+        ORDER BY user_id
+    </select>
+
+    <select id="existsById" resultType="boolean">
+        SELECT EXISTS (
+        SELECT 1 FROM users WHERE user_id = #{userId}
+        )
+    </select>
+</mapper>

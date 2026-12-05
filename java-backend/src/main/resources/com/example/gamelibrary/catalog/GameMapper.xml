@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.gamelibrary.catalog.GameMapper">
+
+    <select id="search"
+            resultType="com.example.gamelibrary.catalog.GameMapper$GameRow">
+        SELECT gp.game_platform_id AS gamePlatformId,
+        g.game_id AS gameId,
+        g.game_name AS gameName,
+        g.genre,
+        p.platform_id AS platformId,
+        p.platform_name AS platformName
+        FROM game_platforms gp
+        JOIN games g ON g.game_id = gp.game_id
+        JOIN platforms p ON p.platform_id = gp.platform_id
+        <where>
+
+            <if test="keyword != null and keyword != ''">
+                AND g.game_name LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+
+            <if test="genre != null and genre != ''">
+                AND g.genre LIKE CONCAT('%', #{genre}, '%')
+            </if>
+
+            <if test="platformId != null">
+                AND p.platform_id = #{platformId}
+            </if>
+
+        </where>
+        ORDER BY g.game_id, p.platform_id
+    </select>
+
+</mapper>
